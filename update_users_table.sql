@@ -1,0 +1,8 @@
+-- SQL script to update the 'users' table to include missing columns
+
+ALTER TABLE users ADD COLUMN email VARCHAR(255) NOT NULL;
+ALTER TABLE users ADD COLUMN fathername VARCHAR(255) NOT NULL;
+ALTER TABLE users ADD COLUMN mobile VARCHAR(15) NOT NULL;
+ALTER TABLE users ADD COLUMN address VARCHAR(255) NOT NULL;
+ALTER TABLE users ADD COLUMN voterId VARCHAR(20) NOT NULL;
+ALTER TABLE users ADD COLUMN password VARCHAR(255) NOT NULL;

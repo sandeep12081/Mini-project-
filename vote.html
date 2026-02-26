@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vote</title>
+  <style>
+    header {
+      background-color: blue;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header><h2>Vote for a Candidate</h2></header>
+  <div style="text-align:center; margin: 10px 220;">
+    <img src="wgl.jpeg" alt="WGL" style="width:100px; height: 100px;;">
+  </div>
+
+  <h2>Participating Candidates--</h2>
+  
+  <form onsubmit="submitVote(event)">
+   
+    
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    let hasVoted = sessionStorage.getItem('hasVoted');
+
+    if (hasVoted === 'true') {
+      document.body.innerHTML = '<h2>You have already voted!</h2>';
+    }
+
+    function submitVote(e) {
+      e.preventDefault();
+      const candidate = document.querySelector('input[name="candidate"]:checked');
+      if (!candidate) {
+        document.getElementById('message').innerText = 'Please select a candidate!';
+        return;
+      }
+
+      sessionStorage.setItem('hasVoted', 'true');
+      document.getElementById('message').innerText = `Thank you for voting for ${candidate.value}!`;
+    }
+  </script>
+ <h1><a href="warangal.html">Warangal</a><br>
+ <a href="mulugu.html">Mulugu</a><br>
+ <a href="srisilla.html">Sricilla</a><br>
+ <a href="khammam.html">Khammam</a><br>
+ <a href="siddipet.html">Siddipet</a></h1><br>
+ <button type="submit">Submit Vote</button><br>
+</body>
+</html>

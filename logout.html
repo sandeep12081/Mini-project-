@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+    <style>
+        body {
+            background-image: url('lg.webp');
+            background-size: auto;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: white;
+            width: 600;
+            height: 800;
+        }
+        /* Optional: add some background overlay for better text visibility */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        /* Style the content to be readable */
+        h1, p, form, a {
+            position: relative;
+            z-index: 1;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        a {
+            color: #add8e6;
+        }
+    </style>
+</head>
+<body>
+    
+    <form id="logoutForm" action="logout.php" method="post">
+     
+
+    <div class="thanks-message">Thanks for voting</div>
+
+    <style>
+        .thanks-message {
+            position: fixed;
+            top: 95%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            font-size: 2rem;
+            color: white;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+    </style>
+    </body>
+</html>
+   

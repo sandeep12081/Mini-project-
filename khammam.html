@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Warangal MLAs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    #mla-members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+      justify-content: center;
+    }
+    .mla-member {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    }
+    .mla-member img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+    .party-symbol {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>Warangal MLA Members</header>
+  <section id="mla-members">
+    <div class="mla-member">
+      <img src="inck.jpeg" alt="MLA Member 1">
+      <h3>TUMMALA NAGESWARA RAO</h3>
+      <p>Party: INC</p>
+      <img class="party-symbol" src="INC1.jpeg" alt="Blue Party Symbol">
+    </div>
+    <div class="mla-member">
+      <img src="brs.jpeg" alt="MLA Member 2">
+      <h3>AJAY KUMAR PUVVADA</h3>
+      <p>Party: BRS</p>
+      <img class="party-symbol" src="brs1.jpeg" alt="Green Party Symbol">
+    </div>
+    <div class="mla-member">
+      <img src="bjpk.jpeg" alt="MLA Member 3">
+      <h3>Errabelli Pradeep Kumar Rao</h3>
+      <p>Party: BJP</p>
+      <img class="party-symbol" src="bjp1.jpeg" alt="Red Party Symbol">
+    </div>
+  </section>
+  <h2>VOTE FOR CANDIDATES:</h2>
+  <form onsubmit="submitVote(event)">
+    <label><input type="radio" name="candidate" value="TUMMALA NAGESWARA RAO">TUMMALA NAGESWARA RAO </label><br>
+    <label><input type="radio" name="candidate" value="AJAY KUMAR PUVVADA">AJAY KUMAR PUVVADA </label><br>
+    <label><input type="radio" name="candidate" value="Errabelli Pradeep Kumar Rao">Errabelli Pradeep Kumar Rao </label><br>
+    <label><input type="radio" name="candidate" value="nota">NOTA</label><br>
+    <button type="submit">Submit Vote</button>
+  </form>
+  <p id="message"></p>
+
+  <script>
+    let hasVoted = sessionStorage.getItem('hasVoted');
+
+    if (hasVoted === 'true') {
+      document.body.innerHTML = '<h2>You have already voted!</h2>';
+    }
+
+    function submitVote(e) {
+      e.preventDefault();
+      const candidate = document.querySelector('input[name="candidate"]:checked');
+      if (!candidate) {
+        document.getElementById('message').innerText = 'Please select a candidate!';
+        return;
+      }
+
+      sessionStorage.setItem('hasVoted', 'true');
+      document.getElementById('message').innerText = `Thank you for voting for ${candidate.value}!`;
+      // Redirect to logout page after 2 seconds
+      setTimeout(() => {
+        window.location.href = 'logout.html';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
